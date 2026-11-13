@@ -5,8 +5,9 @@ Kursdokumentation und Beispiele – Wintersemester 2026/27.
 | Ordner | Inhalt |
 | --- | --- |
 | `01_html_css/` | Web-Basics: HTML und CSS – enthält zugleich die **Kursdokumentation** (`index.html`) |
-| `02_p5js/` | p5.js Grundlagen |
-| `03_p5js2/` | p5.js Teil 2 (folgt) |
+| `02_p5js_statisch/` | p5.js Grundlagen: Formen, Farbe, setup & draw |
+| `02_p5js_scheuerKreis/` | p5.js Beispiel Scheuer-Kreis |
+| `03_p5js_maus_variablen_bedingungen/` | Maus, Variablen & if-Bedingungen |
 
 Online: https://einraum-design.github.io/tp_creativeCodingUndKI_WS2026_27/
 

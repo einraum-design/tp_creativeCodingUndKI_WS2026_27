@@ -19,6 +19,7 @@
       <ol class="menu">
         <li><a href="#termin-1"><time datetime="2026-10-23">23.10.</time> Web-Basics: HTML und CSS</a></li>
         <li><a href="#termin-2"><time datetime="2026-10-30">30.10.</time> p5.js Grundlagen</a></li>
+        <li><a href="#termin-3"><time datetime="2026-11-13">13.11.</time> Maus, Variablen &amp; if</a></li>
         <!-- <li><a href="#termin-3"><time datetime="2026-10-30">30.10.</time> Bewegung</a></li>
         <li><a href="#termin-4"><time datetime="2026-11-06">06.11.</time> Schleifen</a></li>
         <li><a href="#termin-5"><time datetime="2026-11-13">13.11.</time> Zufall &amp; Noise</a></li>
@@ -312,6 +313,150 @@ function draw() {
       <h3>Ressourcen</h3>
       <ul class="links">
         <li><a href="https://p5js.org/reference/">p5.js Reference</a></li>
+      </ul>
+    </article>
+
+    <!-- Termin 3 -->
+    <article id="termin-3" class="block">
+      <header class="block-header">
+        <time datetime="2026-11-13">Fr, 13. November 2026</time>
+        <h2>Maus, Variablen &amp; if-Bedingungen</h2>
+      </header>
+
+      <h3>Beispiele</h3>
+      <ul class="links">
+        <li>p5.js Maus, Variablen &amp; Bedingungen: <a href="../03_p5js_maus_variablen_bedingungen/" target="_blank">Anwendung</a> · <a href="https://github.com/einraum-design/tp_creativeCodingUndKI_WS2026_27/tree/main/03_p5js_maus_variablen_bedingungen" target="_blank">Code</a></li>
+      </ul>
+
+      <!-- Vordefinierte Variablen -->
+      <h3>Vordefinierte Variablen</h3>
+      <p>
+        p5.js bietet (wie Processing) mehrere vordefinierte Variablen. Sie können einfach als Platzhalter im Skript
+        eingesetzt werden und werden während der Laufzeit des Programms mit den aktuellen Werten ersetzt.
+      </p>
+      <ul>
+        <li><code>mouseX</code> – x-Position der Maus innerhalb des Sketches (Ganzzahl / Integer)</li>
+        <li><code>mouseY</code> – y-Position der Maus innerhalb des Sketches (Ganzzahl / Integer)</li>
+        <li><code>width</code> – Breite des Sketches (Ganzzahl / Integer)</li>
+        <li><code>height</code> – Höhe des Sketches (Ganzzahl / Integer)</li>
+        <li><code>frameCount</code> – Zähler, der nach jedem Durchlauf von <code>function draw()</code> hochgezählt wird (Ganzzahl / Integer)</li>
+        <li><code>mouseIsPressed</code> – Zustand der linken Maustaste (Boolean: <code>true</code> / <code>false</code>)</li>
+      </ul>
+      <p>
+        <code>width</code> und <code>height</code> sollten verwendet werden, um Positionen von grafischen Elementen
+        unabhängig von der Fenstergröße zu berechnen:
+      </p>
+      <pre><code>// Rechteck immer in der Mitte des Sketches
+rectMode(CENTER);
+rect(width/2, height/2, 60, 60);</code></pre>
+
+      <!-- Variablentypen -->
+      <h3>Variablentypen</h3>
+      <h4>Elementare Variablen</h4>
+      <ul>
+        <li>Ganzzahlen – Integer <code>int</code>: <code>1, 3, 34, -23</code></li>
+        <li>Fließkommazahlen – Floating Point Numbers <code>float</code>: <code>0.234, 123.234, 1.0, -234.234</code></li>
+        <li>Wahrheitswerte – Boolean <code>bool</code>: <code>true</code> / <code>false</code></li>
+        <li>Zeichen – Character <code>char</code>: <code>'a', 'b', ' ', '+', '\''</code> (Sonderzeichen werden mit <code>\</code> escaped)</li>
+      </ul>
+
+      <h4>Objekte</h4>
+      <ul>
+        <li>Textkette – <code>String</code>: <code>"Hello World", " ", "8ohasdf"</code></li>
+        <li>Bilder – <code>p5.Image</code> (in Processing <code>PImage</code>)</li>
+        <li>Schriften – <code>p5.Font</code> (in Processing <code>PFont</code>)</li>
+      </ul>
+
+      <h4>Variablen definieren</h4>
+      <p>In den meisten Programmiersprachen wird bei der Definition der Typ mit angegeben:</p>
+      <pre><code>// Typ variablenName ( = Wert);
+int alter = 18;</code></pre>
+      <p>
+        In JavaScript (und damit auch in p5.js) wird eine Variable mit <code>let</code> definiert –
+        der Typ ergibt sich aus dem Wert:
+      </p>
+      <pre><code>let myXPos = 40.0;
+let myYPos = 60;
+let xSpeed, ySpeed;</code></pre>
+      <p>
+        Variablen, die außerhalb von <code>setup()</code> und <code>draw()</code> definiert werden, behalten ihren Wert
+        zwischen den Frames. So lassen sich Dinge bewegen:
+      </p>
+      <pre><code>let buttonX = 150;
+
+function draw() {
+  background(220);
+  ellipse(buttonX, 300, 100, 100);
+
+  // bei jedem Frame 3 Pixel nach rechts
+  buttonX = buttonX + 3;
+}</code></pre>
+
+      <!-- if-Bedingungen -->
+      <h3>if-Bedingungen</h3>
+      <p>
+        Mit if-Bedingungen lässt sich ein Programm steuern: Über Bedingungen wird festgelegt,
+        welche Programmteile ausgeführt werden.
+      </p>
+      <pre><code>// if(CONDITION) { wenn CONDITION erfüllt ist, wird alles im Rumpf (zwischen den {}) ausgeführt }
+if(mouseX > 300){
+    ellipse(mouseX, mouseY, 50, 50);
+}</code></pre>
+
+      <h4>Vergleichsoperatoren</h4>
+      <p>Um Bedingungen mit Zahlenwerten zu formulieren, gibt es Vergleichsoperatoren:</p>
+      <ul>
+        <li><code>A &gt; B</code> – wenn A größer als B ist</li>
+        <li><code>A &lt; B</code> – wenn A kleiner als B ist</li>
+        <li><code>A &gt;= B</code> – wenn A größer oder gleich B ist</li>
+        <li><code>A &lt;= B</code> – wenn A kleiner oder gleich B ist</li>
+        <li><code>A == B</code> – wenn der Wert von A gleich B ist</li>
+        <li><code>A === B</code> – wenn der Wert von A gleich B ist und A und B denselben Typ haben</li>
+        <li><code>A != B</code> – wenn der Wert von A nicht gleich B ist</li>
+      </ul>
+
+      <h4>Verknüpfungsoperatoren</h4>
+      <p>Um mehrere Bedingungen miteinander zu verbinden, gibt es Verknüpfungsoperatoren:</p>
+      <ul>
+        <li><code>CONDITION_A &amp;&amp; CONDITION_B</code> – wenn Bedingung A UND Bedingung B erfüllt sind</li>
+        <li><code>CONDITION_A || CONDITION_B</code> – wenn Bedingung A ODER Bedingung B (oder beide) erfüllt sind</li>
+      </ul>
+      <pre><code>// Bewegung von vorne beginnen, sobald der Kreis rechts aus dem Bild läuft
+if(buttonX > width){
+    buttonX = 0;
+}</code></pre>
+
+      <h4>if – else</h4>
+      <p>
+        Jeder if-Bedingung kann ein <code>else</code>-Block angehängt werden.
+        Ist die Bedingung nicht erfüllt, wird der <code>else</code>-Block ausgeführt.
+      </p>
+      <pre><code>if(mouseIsPressed) {
+    // wenn die Maus gedrückt ist: Füllfarbe rot
+    fill(255, 0, 0);
+} else {
+    // ansonsten: Füllfarbe weiß
+    fill(255);
+}</code></pre>
+
+      <h4>else if</h4>
+      <p>
+        Zusätzlich können mehrere <code>else if</code>-Blöcke an eine if-Bedingung angehängt werden.
+        Die Bedingungen werden der Reihe nach geprüft, bis eine erfüllt ist. Sobald eine erfüllt ist, werden alle
+        weiteren <code>else if</code>- und der <code>else</code>-Block übersprungen. Es wird also immer nur ein Block ausgeführt.
+      </p>
+      <pre><code>if(CONDITION1) {
+    // ist die erste Bedingung erfüllt, wird der erste Block ausgeführt und alle weiteren Abfragen werden übersprungen
+} else if(CONDITION2) {
+    // ist die zweite Bedingung erfüllt, wird der zweite Block ausgeführt und alle weiteren Abfragen werden übersprungen
+} else {
+    // wenn keine der Bedingungen erfüllt war, wird der else-Block ausgeführt
+}</code></pre>
+
+      <h3>Ressourcen</h3>
+      <ul class="links">
+        <li><a href="https://p5js.org/reference/p5/mouseX/">p5.js Reference – mouseX</a></li>
+        <li><a href="https://p5js.org/reference/p5/if-else/">p5.js Reference – if-else</a></li>
       </ul>
     </article>
 
