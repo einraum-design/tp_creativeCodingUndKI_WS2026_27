@@ -20,6 +20,7 @@
         <li><a href="#termin-1"><time datetime="2026-10-23">23.10.</time> Web-Basics: HTML und CSS</a></li>
         <li><a href="#termin-2"><time datetime="2026-10-30">30.10.</time> p5.js Grundlagen</a></li>
         <li><a href="#termin-3"><time datetime="2026-11-13">13.11.</time> Maus, Variablen &amp; if</a></li>
+        <li><a href="#termin-4"><time datetime="2026-11-20">20.11.</time> Events, Zufall &amp; Arrays</a></li>
         <!-- <li><a href="#termin-3"><time datetime="2026-10-30">30.10.</time> Bewegung</a></li>
         <li><a href="#termin-4"><time datetime="2026-11-06">06.11.</time> Schleifen</a></li>
         <li><a href="#termin-5"><time datetime="2026-11-13">13.11.</time> Zufall &amp; Noise</a></li>
@@ -457,6 +458,94 @@ if(buttonX > width){
       <ul class="links">
         <li><a href="https://p5js.org/reference/p5/mouseX/">p5.js Reference – mouseX</a></li>
         <li><a href="https://p5js.org/reference/p5/if-else/">p5.js Reference – if-else</a></li>
+      </ul>
+    </article>
+
+    <!-- Termin 4 -->
+    <article id="termin-4" class="block">
+      <header class="block-header">
+        <time datetime="2026-11-20">Fr, 20. November 2026</time>
+        <h2>Event Listener, Zufall, Arrays &amp; Objekte</h2>
+      </header>
+
+      <h3>Beispiele</h3>
+      <ul class="links">
+        <li>p5.js Arrays &amp; Event Listener: <a href="../04_p5js_array_eventlisteners/" target="_blank">Anwendung</a> · <a href="https://github.com/einraum-design/tp_creativeCodingUndKI_WS2026_27/tree/main/04_p5js_array_eventlisteners" target="_blank">Code</a></li>
+        <li>p5.js Pizzamännchen: <a href="../04_p5js_pizza/" target="_blank">Anwendung</a> · <a href="https://github.com/einraum-design/tp_creativeCodingUndKI_WS2026_27/tree/main/04_p5js_pizza" target="_blank">Code</a></li>
+      </ul>
+
+      <!-- Event Listener -->
+      <h3>Event Listener</h3>
+      <p>
+        Soll ein Zähler je Mausklick oder Tastendruck – also je Event (z. B. Klick) – um eins hochgezählt werden,
+        muss beachtet werden, dass der Wechsel nicht innerhalb von <code>function draw()</code> mehrfach ausgeführt wird.
+        Deshalb gibt es Event Handler, die bei bestimmten Events jeweils genau einmal ausgeführt werden.
+        Sie stehen außerhalb von <code>function setup()</code> und <code>function draw()</code>.
+      </p>
+      <pre><code>// wird in dem Moment aufgerufen, wenn die Maustaste gedrückt wird
+function mousePressed() {
+    // der Inhalt im Funktionsrumpf wird pro Maustaste-Drücken einmal ausgeführt
+}
+
+function mouseReleased() {
+    // der Inhalt im Funktionsrumpf wird pro Maustaste-Loslassen einmal ausgeführt
+}
+
+function keyPressed() {
+    // der Inhalt im Funktionsrumpf wird je Tastendruck einmal ausgeführt
+}</code></pre>
+      <p>Weitere Event Handler für Maus- und Tastatur-Events sind in der Referenz zu finden.</p>
+
+      <!-- random -->
+      <h3>Die random-Funktion</h3>
+      <p>Die Funktion <code>random()</code> gibt bei jedem Aufruf eine neue zufällige Zahl zurück.</p>
+      <pre><code>random(400);      // gibt eine Zahl zwischen 0 und 400 zurück
+random(200, 400); // gibt eine Zahl zwischen 200 und 400 zurück</code></pre>
+
+      <!-- Arrays -->
+      <h3>Arrays</h3>
+      <p>
+        Bisher haben wir Variablen so kennengelernt, dass in jeder Variable ein Wert gespeichert wird.
+        Um viele Werte unter einem Variablennamen speichern zu können, verwendet man Arrays.
+        In einem Array können viele Werte wie in einem Regal mit vielen Fächern abgelegt werden.
+        Jeder Wert kann über einen Index (Zahl von 0 bis n) als Schlüssel angesprochen werden.
+        Arrays werden mit eckigen Klammern gekennzeichnet:
+      </p>
+      <pre><code>let myArray = [];</code></pre>
+      <p>Arrays mit Werten initialisieren:</p>
+      <pre><code>let namesArray = ["Andres", "Tina", "Philipp"];</code></pre>
+      <p>Der Zugriff auf die Werte erfolgt über den Index in den eckigen Klammern:</p>
+      <pre><code>myArray[0] = "hello"; // Wert "hello" an der Stelle 0 im Array speichern
+text(namesArray[1], 50, 50); // schreibt "Tina"</code></pre>
+      <p>
+        Über das Attribut <code>length</code> lässt sich abrufen, wie viele Werte aktuell im Array enthalten sind.
+        Mit der Methode <code>.push()</code> lassen sich neue Werte hinten an das Array anhängen.
+      </p>
+      <pre><code>namesArray.push("Otto");  // namesArray ist jetzt ["Andres", "Tina", "Philipp", "Otto"]
+namesArray.length;        // 4</code></pre>
+
+      <!-- Objekte -->
+      <h3>Objekte</h3>
+      <p>
+        Objekte sind noch etwas allgemeiner gefasst. Hier sind die Schlüssel, über die man auf die einzelnen Werte
+        zugreift, nicht auf durchnummerierte Zahlen festgelegt, sondern können beliebige Begriffe sein.
+        Objekte werden mit geschweiften Klammern definiert:
+      </p>
+      <pre><code>let myObject = {};</code></pre>
+      <p>Schlüssel-Wert-Paare lassen sich einfach über den Punkt-Operator hinzufügen:</p>
+      <pre><code>let myObject = {};
+myObject.name = "Otto";
+myObject.alter = 43;
+
+// oder über den Schlüssel als String ("") in eckigen Klammern:
+myObject["sex"] = "male";</code></pre>
+
+      <h3>Ressourcen</h3>
+      <ul class="links">
+        <li><a href="https://p5js.org/reference/p5/mousePressed/">p5.js Reference – mousePressed()</a></li>
+        <li><a href="https://p5js.org/reference/p5/keyPressed/">p5.js Reference – keyPressed()</a></li>
+        <li><a href="https://p5js.org/reference/p5/random/">p5.js Reference – random()</a></li>
+        <li><a href="https://developer.mozilla.org/de/docs/Web/JavaScript/Reference/Global_Objects/Array">MDN – Array</a></li>
       </ul>
     </article>
 

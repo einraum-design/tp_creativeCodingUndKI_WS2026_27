@@ -8,6 +8,8 @@ Kursdokumentation und Beispiele – Wintersemester 2026/27.
 | `02_p5js_statisch/` | p5.js Grundlagen: Formen, Farbe, setup & draw |
 | `02_p5js_scheuerKreis/` | p5.js Beispiel Scheuer-Kreis |
 | `03_p5js_maus_variablen_bedingungen/` | Maus, Variablen & if-Bedingungen |
+| `04_p5js_array_eventlisteners/` | Event Listener, random() & Arrays |
+| `04_p5js_pizza/` | Pizzamännchen mit 6 Stimmungen (Arrays, Bilder, Klick-Events) |
 
 Online: https://einraum-design.github.io/tp_creativeCodingUndKI_WS2026_27/
 
