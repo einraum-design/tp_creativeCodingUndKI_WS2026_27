@@ -11,7 +11,7 @@
 
 // Objekte (komplexe Variablen)
 // color -> Farbe 
-// p5.image -> Bild ist eine ansammlung von vielen Farbpunkten
+// p5.image -> Bild ist eine Ansammlung von vielen Farbpunkten
 // p5.font -> Schriftarten
 
 
