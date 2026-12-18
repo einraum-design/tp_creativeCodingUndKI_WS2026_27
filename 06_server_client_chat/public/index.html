@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wunschzettel-Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="karte">
+    <h1>🎄 Schreib dem Weihnachtsmann</h1>
+
+    <!-- Hier erscheinen die Chat-Nachrichten -->
+    <div id="verlauf" class="verlauf">
+      <div class="nachricht weihnachtsmann">
+        Ho ho ho! Verrate mir deinen Namen und was du dir wünschst. 🎅
+      </div>
+    </div>
+
+    <!-- Eingabe: Name + Nachricht -->
+    <form id="formular" class="formular">
+      <input id="name" type="text" placeholder="Dein Name" required>
+      <textarea id="nachricht" rows="3" placeholder="Lieber Weihnachtsmann, ich wünsche mir ..." required></textarea>
+      <button id="senden" type="submit">Abschicken ✉️</button>
+    </form>
+  </main>
+
+  <script src="chat.js"></script>
+</body>
+</html>

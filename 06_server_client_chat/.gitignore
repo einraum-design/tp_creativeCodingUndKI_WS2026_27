@@ -1,0 +1,5 @@
+# installierte Pakete (werden mit "npm install" neu geladen)
+node_modules/
+
+# die Wunschliste entsteht beim Benutzen und gehört nicht ins Repo
+wuensche.csv

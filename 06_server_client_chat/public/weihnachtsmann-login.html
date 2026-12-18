@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weihnachtsmann – Wunschliste</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Kein echter Login: wer die Adresse kennt, sieht die Liste. -->
+  <main class="karte breit">
+    <h1>🎅 Die Wunschliste des Weihnachtsmanns</h1>
+
+    <div class="leiste">
+      <button id="neuLaden">🔄 Neu laden</button>
+      <span id="anzahl"></span>
+      <a href="/wuensche.csv">CSV herunterladen</a>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Zeit</th>
+          <th>Name</th>
+          <th>Nachricht</th>
+          <th>Wunsch</th>
+        </tr>
+      </thead>
+      <tbody id="tabelle">
+        <!-- wird von weihnachtsmann.js gefüllt -->
+      </tbody>
+    </table>
+  </main>
+
+  <script src="weihnachtsmann.js"></script>
+</body>
+</html>

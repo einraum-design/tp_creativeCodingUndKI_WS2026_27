@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mein erster Node-Server</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    section { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    code { background: #eee; padding: 0 4px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>🚀 Mein erster Node-Server</h1>
+
+  <section>
+    <h2>Beispiel 1 – statische Seite</h2>
+    <p>Wenn du das hier liest, liefert dein Server diese Datei
+       (<code>public/index.html</code>) aus. Geschafft!</p>
+  </section>
+
+  <section>
+    <h2>Beispiel 2 – Wert in der URL</h2>
+    <!-- Ein Formular mit method="get" hängt die Eingaben automatisch an die URL:
+         /hallo?name=Mia -->
+    <form action="/hallo" method="get">
+      <input name="name" placeholder="Dein Name">
+      <button>Abschicken</button>
+    </form>
+    <p>oder direkt: <a href="/hallo?name=Mia">/hallo?name=Mia</a></p>
+    <p><small>Funktioniert ab Beispiel 2.</small></p>
+  </section>
+
+  <section>
+    <h2>Beispiel 3 – in Datei speichern</h2>
+    <form action="/speichern" method="get">
+      <input name="text" placeholder="Was soll gespeichert werden?">
+      <button>Speichern</button>
+    </form>
+    <p>oder direkt: <a href="/speichern?text=Kekse%20backen">/speichern?text=Kekse backen</a></p>
+    <p><small>Funktioniert nur mit Beispiel 3.</small></p>
+  </section>
+</body>
+</html>

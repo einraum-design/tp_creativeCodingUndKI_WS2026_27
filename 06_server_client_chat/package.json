@@ -1,0 +1,14 @@
+{
+  "name": "wunschlisten-chat",
+  "version": "1.0.0",
+  "description": "Beispiel: Node-Server + Web-Client + KI. Kinder schicken Wünsche, der Weihnachtsmann antwortet.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "express": "^5.3.0"
+  }
+}

@@ -22,6 +22,7 @@
         <li><a href="#termin-3"><time datetime="2026-11-13">13.11.</time> Maus, Variablen &amp; if</a></li>
         <li><a href="#termin-4"><time datetime="2026-11-20">20.11.</time> Events, Zufall &amp; Arrays</a></li>
         <li><a href="#termin-5"><time datetime="2026-11-27">27.11.</time> Arduino</a></li>
+        <li><a href="#termin-6"><time datetime="2026-12-18">18.12.</time> Node-Server &amp; KI</a></li>
         <!-- <li><a href="#termin-3"><time datetime="2026-10-30">30.10.</time> Bewegung</a></li>
         <li><a href="#termin-4"><time datetime="2026-11-06">06.11.</time> Schleifen</a></li>
         <li><a href="#termin-5"><time datetime="2026-11-13">13.11.</time> Zufall &amp; Noise</a></li>
@@ -755,6 +756,266 @@ void loop() {
       <ul class="links">
         <li><a href="https://docs.arduino.cc/language-reference/">Arduino Language Reference</a></li>
         <li><a href="https://docs.arduino.cc/libraries/servo/">Arduino – Servo-Bibliothek</a></li>
+      </ul>
+    </article>
+
+    <!-- Termin 6 -->
+    <article id="termin-6" class="block">
+      <header class="block-header">
+        <time datetime="2026-12-18">Fr, 18. Dezember 2026</time>
+        <h2>Node-Server, Client &amp; KI</h2>
+      </header>
+      <p>
+        Bisher lief unser Code nur im Browser. Jetzt bauen wir mit Node.js und Express einen eigenen Server,
+        der Seiten ausliefert, Werte entgegennimmt und speichert. Im Wunschlisten-Chat kommt eine KI dazu.
+      </p>
+
+      <h3>Beispiele</h3>
+      <ul class="links">
+        <li>Kursbeispiel Node-Server (Formular schickt den Vornamen, der Server antwortet): <a href="https://github.com/einraum-design/tp_creativeCodingUndKI_WS2026_27/tree/main/06_kursbeispiel_node" target="_blank">Code</a></li>
+        <li>Node-Server Grundlagen (statische Seite, URL-Parameter, in Datei speichern): <a href="https://github.com/einraum-design/tp_creativeCodingUndKI_WS2026_27/tree/main/06_node_server_grundlagen" target="_blank">Code</a> · <a href="../06_node_server_grundlagen/Anleitung_Node_Server.pdf" target="_blank">Anleitung als PDF</a></li>
+        <li>Wunschlisten-Chat mit KI-Weihnachtsmann: <a href="https://github.com/einraum-design/tp_creativeCodingUndKI_WS2026_27/tree/main/06_server_client_chat" target="_blank">Code</a></li>
+      </ul>
+      <p>
+        Diese Beispiele brauchen einen laufenden Node-Server. Sie lassen sich deshalb nicht direkt hier öffnen,
+        sondern werden heruntergeladen und auf dem eigenen Rechner gestartet.
+      </p>
+
+      <!-- Server und Client -->
+      <h3>Was ist ein Server?</h3>
+      <p>
+        Ein Server ist ein Programm, das auf Anfragen wartet und sie beantwortet.
+        Der Browser (Client) schickt eine Anfrage, der Server schickt eine Antwort zurück:
+      </p>
+      <pre><code>Browser (Client)                    Node-Server
+
+/hallo?name=Mia   ── Request ──►    liest name = "Mia"
+                                    baut eine Seite
+zeigt "Hallo Mia!" ◄── Response ──  schickt HTML zurück</code></pre>
+      <ul>
+        <li><strong>Request:</strong> die Anfrage vom Browser (welche Adresse, welche Werte)</li>
+        <li><strong>Response:</strong> die Antwort vom Server, z. B. eine HTML-Seite</li>
+        <li><strong>localhost:</strong> „dieser Rechner“ – Browser und Server laufen auf demselben Computer</li>
+        <li><strong>Port:</strong> die „Türnummer“ des Servers, z. B. <code>8080</code></li>
+        <li><strong>Route:</strong> der Pfad in der Adresse, z. B. <code>/hallo</code></li>
+        <li><strong>Node.js:</strong> führt JavaScript außerhalb des Browsers aus</li>
+        <li><strong>Express:</strong> eine Bibliothek für Node, mit der sich Server einfach bauen lassen</li>
+      </ul>
+
+      <!-- Vorbereitung -->
+      <h3>Vorbereitung</h3>
+      <p>
+        Node.js von <a href="https://nodejs.org" target="_blank">nodejs.org</a> installieren (Version „LTS“).
+        Danach im Terminal prüfen, ob es geklappt hat, und ein neues Projekt anlegen:
+      </p>
+      <pre><code>node -v               # zeigt die installierte Version
+
+mkdir mein-server     # Ordner anlegen
+cd mein-server        # in den Ordner wechseln
+npm init -y           # legt die Datei package.json an
+npm install express   # installiert Express</code></pre>
+      <p>
+        Damit wir <code>import</code> benutzen können, muss in der <code>package.json</code> diese Zeile stehen.
+        Gibt es dort schon eine Zeile mit <code>"type"</code>, wird sie ersetzt:
+      </p>
+      <pre><code>"type": "module",</code></pre>
+      <p>
+        Express liegt jetzt im Ordner <code>node_modules</code>. Diesen Ordner gibt man nicht weiter:
+        Wer das Projekt bekommt, lädt ihn mit <code>npm install</code> neu.
+      </p>
+
+      <!-- Beispiel 1 -->
+      <h3>Beispiel 1: Statische Seite ausliefern</h3>
+      <p>
+        Der kleinste sinnvolle Server: Er liefert alle Dateien aus dem Ordner <code>public</code> aus.
+        Bei der Adresse <code>/</code> schickt er automatisch <code>public/index.html</code>.
+      </p>
+      <pre><code>import express from "express";
+
+const app = express(); // unsere Server-App
+const PORT = 8080;     // die "Türnummer"
+
+// Alles im Ordner "public" darf der Browser abrufen
+app.use(express.static("public"));
+
+// Server starten und auf Anfragen warten
+app.listen(PORT, () =&gt; {
+  console.log(`Server läuft auf http://localhost:${PORT}`);
+});</code></pre>
+      <p>Im Terminal starten und dann <code>http://localhost:8080</code> im Browser öffnen:</p>
+      <pre><code>node 1_statische_seite.js</code></pre>
+      <p>
+        Mit <strong>Strg + C</strong> wird der Server beendet. Auch p5.js-Sketches lassen sich so ausliefern:
+        einfach <code>index.html</code> und <code>sketch.js</code> in den Ordner <code>public</code> legen.
+      </p>
+
+      <!-- Beispiel 2 -->
+      <h3>Beispiel 2: Einen Wert in der URL mitschicken</h3>
+      <p>
+        Nach dem <code>?</code> lassen sich in der URL Parameter mitgeben, mehrere werden mit <code>&amp;</code> verbunden:
+      </p>
+      <pre><code>http://localhost:8080/hallo?name=Mia&amp;farbe=rot
+
+http://localhost:8080    Server + Port
+/hallo                   Route
+name=Mia, farbe=rot      Parameter</code></pre>
+      <p>
+        Mit <code>app.get()</code> legen wir fest, was bei einer bestimmten Route passiert.
+        Die Parameter stecken in <code>req.query</code>, mit <code>res.send()</code> wird geantwortet:
+      </p>
+      <pre><code>// req = Request  (die Anfrage vom Browser)
+// res = Response (unsere Antwort an den Browser)
+app.get("/hallo", (req, res) =&gt; {
+  const name = req.query.name || "Unbekannte*r";
+
+  res.send(`
+    &lt;h1&gt;Hallo ${name}! 👋&lt;/h1&gt;
+    &lt;p&gt;Diese Seite hat der Server gerade für dich gebaut.&lt;/p&gt;
+  `);
+});</code></pre>
+      <p>
+        Ein Formular mit <code>method="get"</code> baut die URL automatisch zusammen.
+        Das <code>name</code>-Attribut des Eingabefelds wird zum Namen des Parameters:
+      </p>
+      <pre><code>&lt;form action="/hallo" method="get"&gt;
+  &lt;input name="name" placeholder="Dein Name"&gt;
+  &lt;button&gt;Abschicken&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+      <!-- Beispiel 3 -->
+      <h3>Beispiel 3: Den Wert in einer Datei speichern</h3>
+      <p>
+        Anders als JavaScript auf einer Webseite kann der Server Dateien in seinem Ordner lesen und schreiben.
+        Dafür gibt es in Node das eingebaute Modul <code>fs</code> (file system).
+        Alle Besucher*innen schreiben in dieselbe Datei.
+      </p>
+      <pre><code>import fs from "fs"; // ganz oben in der Datei
+
+const DATEI = "notizen.txt";
+
+app.get("/speichern", (req, res) =&gt; {
+  const text = req.query.text || "(leer)";
+
+  // Text als neue Zeile ans Ende der Datei hängen
+  // (gibt es die Datei noch nicht, wird sie angelegt)
+  fs.appendFileSync(DATEI, text + "\n");
+
+  // die ganze Datei wieder einlesen und anzeigen
+  const inhalt = fs.readFileSync(DATEI, "utf8");
+  res.send(`&lt;h1&gt;Gespeichert!&lt;/h1&gt;&lt;pre&gt;${inhalt}&lt;/pre&gt;`);
+});</code></pre>
+      <ul>
+        <li><code>fs.appendFileSync(datei, text)</code> hängt Text ans Ende der Datei an</li>
+        <li><code>fs.writeFileSync(datei, text)</code> überschreibt die ganze Datei</li>
+        <li><code>fs.readFileSync(datei, "utf8")</code> liest die ganze Datei als Text ein</li>
+      </ul>
+
+      <!-- fetch -->
+      <h3>Antwort ohne Seitenwechsel: fetch</h3>
+      <p>
+        Ein normales Formular verlässt beim Abschicken die Seite. Soll die Antwort direkt auf der Seite erscheinen,
+        fangen wir das Abschicken ab und fragen den Server mit <code>fetch()</code> im Hintergrund:
+      </p>
+      <pre><code>&lt;form id="formular"&gt;
+  &lt;input id="nameFeld" placeholder="Dein Name"&gt;
+  &lt;button&gt;Abschicken&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id="antwort"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  const formular = document.getElementById("formular");
+  const nameFeld = document.getElementById("nameFeld");
+  const antwort = document.getElementById("antwort");
+
+  formular.addEventListener("submit", async (event) =&gt; {
+    event.preventDefault(); // Seitenwechsel verhindern
+
+    const name = encodeURIComponent(nameFeld.value);
+    const response = await fetch("/hallo?name=" + name);
+    antwort.textContent = await response.text();
+  });
+&lt;/script&gt;</code></pre>
+      <p>
+        Der Server schickt dann nur noch den Text statt einer ganzen Seite:
+        <code>res.send(`Hallo ${name}!`)</code>
+      </p>
+
+      <!-- Wunschlisten-Chat -->
+      <h3>Wunschlisten-Chat mit KI</h3>
+      <p>
+        Im Chat schreibt man dem Weihnachtsmann einen Wunsch. Der Server gibt die Nachricht an eine KI (Claude) weiter.
+        Sie findet heraus, was der Wunsch ist, und schreibt eine passende Antwort.
+        Name, Nachricht und Wunsch landen in einer CSV-Tabelle.
+      </p>
+      <ol>
+        <li>Der Browser schickt Name und Nachricht mit <code>fetch()</code> an <code>/api/wunsch</code>.</li>
+        <li>Der Server fragt die KI und bekommt <code>wunsch</code> und <code>antwort</code> zurück.</li>
+        <li>Der Server hängt eine Zeile an <code>wuensche.csv</code> an.</li>
+        <li>Die Antwort geht an den Browser und erscheint als Sprechblase.</li>
+        <li>Die Seite <code>weihnachtsmann-login.html</code> zeigt alle Wünsche als Tabelle.</li>
+      </ol>
+      <p>Im Server sieht dieser Ablauf so aus:</p>
+      <pre><code>app.post("/api/wunsch", async (req, res) =&gt; {
+  const name = req.body.name;
+  const nachricht = req.body.nachricht;
+
+  // Die KI erkennt den Wunsch und schreibt eine Antwort
+  const ergebnis = await weihnachtsmannFragen(name, nachricht);
+
+  // Alles zusammen in die Tabelle schreiben
+  wunschSpeichern(name, nachricht, ergebnis.wunsch);
+
+  // Antwort zurück an den Browser
+  res.json(ergebnis);
+});</code></pre>
+      <p>
+        Hier wird <code>app.post()</code> statt <code>app.get()</code> verwendet: Die Werte stehen dann nicht in der URL,
+        sondern im Inhalt der Anfrage (<code>req.body</code>).
+      </p>
+      <h4>Die Dateien</h4>
+      <ul>
+        <li><code>server.js</code> – startet den Server und verbindet alles</li>
+        <li><code>weihnachtsmann-ki.js</code> – fragt die KI; in <code>ANWEISUNG</code> steht, wie sich der Weihnachtsmann verhält</li>
+        <li><code>tabelle.js</code> – schreibt und liest die CSV-Datei</li>
+        <li><code>public/</code> – die Webseiten: Chat und Wunschliste</li>
+      </ul>
+      <h4>Starten</h4>
+      <p>
+        Für die KI braucht der Server einen API-Schlüssel aus der
+        <a href="https://platform.claude.com" target="_blank">Claude Console</a>.
+        Ohne Schlüssel läuft der Chat auch, antwortet aber nur mit einem festen Text.
+      </p>
+      <pre><code>npm install
+export ANTHROPIC_API_KEY="sk-ant-..."
+npm start
+
+# Windows (PowerShell), statt export:
+# $env:ANTHROPIC_API_KEY="sk-ant-..."</code></pre>
+      <p>
+        Danach <code>http://localhost:3333</code> öffnen. Andere Geräte im selben WLAN nutzen die Adresse,
+        die der Server beim Start im Terminal anzeigt.
+      </p>
+      <p>
+        <strong>Wichtig:</strong> Ein API-Schlüssel ist wie ein Passwort. Er gehört nur ins Terminal,
+        nie in eine Datei, die auf GitHub hochgeladen wird – sonst können andere auf deine Kosten die KI nutzen.
+      </p>
+
+      <!-- Häufige Fehler -->
+      <h3>Häufige Fehler</h3>
+      <ul>
+        <li><code>EADDRINUSE</code>: Auf dem Port läuft schon ein Server. Den alten mit Strg + C beenden oder einen anderen Port nehmen.</li>
+        <li><code>Cannot find package 'express'</code>: <code>npm install</code> im Projektordner vergessen.</li>
+        <li><code>Cannot use import statement outside a module</code>: In der <code>package.json</code> fehlt <code>"type": "module"</code>.</li>
+        <li><code>Cannot GET /hallo</code>: Diese Route gibt es im laufenden Server nicht.</li>
+        <li>Eine Änderung wirkt nicht: Server neu starten – oder gleich mit <code>node --watch server.js</code> starten, dann passiert das automatisch.</li>
+      </ul>
+
+      <h3>Ressourcen</h3>
+      <ul class="links">
+        <li><a href="https://nodejs.org">Node.js</a></li>
+        <li><a href="https://expressjs.com">Express</a></li>
+        <li><a href="https://developer.mozilla.org/de/docs/Web/API/Fetch_API">MDN – Fetch API</a></li>
+        <li><a href="https://platform.claude.com/docs">Claude API – Dokumentation</a></li>
       </ul>
     </article>
 

@@ -1,0 +1,134 @@
+/* =====================================================================
+   Gemeinsames Aussehen für Chat-Seite und Weihnachtsmann-Seite
+   ===================================================================== */
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+  background: #0f3d2e; /* Tannengrün */
+  color: #222;
+}
+
+.karte {
+  width: 100%;
+  max-width: 560px;
+  background: #fffaf3;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.karte.breit {
+  max-width: 1000px;
+}
+
+h1 {
+  margin-top: 0;
+  color: #b3202a; /* Weihnachtsrot */
+  font-size: 1.5rem;
+}
+
+/* ---------- Chat-Verlauf ---------- */
+
+.verlauf {
+  height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  background: #f3ece1;
+  border-radius: 12px;
+}
+
+.nachricht {
+  max-width: 80%;
+  padding: 0.6rem 0.9rem;
+  border-radius: 14px;
+  line-height: 1.4;
+}
+
+.nachricht.kind {
+  align-self: flex-end;
+  background: #1f6f50;
+  color: white;
+}
+
+.nachricht.weihnachtsmann {
+  align-self: flex-start;
+  background: #b3202a;
+  color: white;
+}
+
+.nachricht.warten {
+  opacity: 0.6;
+  font-style: italic;
+}
+
+/* ---------- Eingabe ---------- */
+
+.formular {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  background: #b3202a;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* ---------- Tabelle (Weihnachtsmann-Seite) ---------- */
+
+.leiste {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid #e2d8c8;
+  vertical-align: top;
+}
+
+th {
+  background: #b3202a;
+  color: white;
+}
+
+td.wunsch {
+  font-weight: bold;
+  color: #1f6f50;
+}

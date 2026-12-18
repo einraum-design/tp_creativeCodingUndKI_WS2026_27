@@ -1,0 +1,5 @@
+# installierte Pakete (werden mit "npm install" neu geladen)
+node_modules/
+
+# entsteht in Beispiel 3 beim Benutzen
+notizen.txt

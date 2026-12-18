@@ -1,0 +1,14 @@
+{
+  "name": "node-server-grundlagen",
+  "version": "1.0.0",
+  "description": "Drei kleine Express-Server zum Lernen: statische Seite, URL-Parameter, in Datei speichern.",
+  "type": "module",
+  "scripts": {
+    "beispiel1": "node 1_statische_seite.js",
+    "beispiel2": "node 2_url_parameter.js",
+    "beispiel3": "node 3_in_datei_speichern.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
